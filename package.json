@@ -1,0 +1,9 @@
+{
+  "name": "village-bar-open-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Availability poll for the Village Bar Open 2026",
+  "dependencies": {
+    "@upstash/redis": "^1.34.3"
+  }
+}

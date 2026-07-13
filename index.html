@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Village Bar Open - 2026</title>
+<style>
+  :root{
+    --green:#0B5D3B;
+    --green-dark:#084027;
+    --green-deep:#05301D;
+    --cream:#F7F3E6;
+    --ivory:#FCFAF2;
+    --gold:#C9A227;
+    --gold-soft:#E4C35A;
+    --red:#B23A2E;
+    --ink:#16321F;
+    --muted:#5B6E60;
+    --line:rgba(11,93,59,0.16);
+    --line-light:rgba(255,255,255,0.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:var(--green);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 42px, rgba(0,0,0,0.045) 42px, rgba(0,0,0,0.045) 84px);
+    color:var(--cream);
+    font-family:Georgia, "Times New Roman", "Palatino Linotype", serif;
+    padding:28px 20px 40px;
+    min-height:100%;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+  .hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:18px;
+    border-bottom:2px solid var(--gold);
+    padding-bottom:18px;
+    margin-bottom:26px;
+  }
+  .hero-text{flex:1;min-width:240px;}
+  .eyebrow{
+    font-family:Georgia, serif;
+    letter-spacing:.32em;
+    font-size:11px;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+    margin:0 0 8px;
+  }
+  h1{
+    font-family:Georgia, "Times New Roman", serif;
+    font-weight:700;
+    letter-spacing:.005em;
+    font-size:clamp(28px,5vw,44px);
+    color:var(--ivory);
+    margin:0 0 10px;
+    line-height:1.02;
+  }
+  .sub{
+    font-size:14px;
+    color:rgba(247,243,230,0.8);
+    max-width:460px;
+    line-height:1.55;
+    margin:0;
+    font-style:italic;
+  }
+  .portrait{
+    width:132px;height:132px;
+    flex:0 0 auto;
+    filter:drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  }
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;}
+  @media(min-width:760px){.grid{grid-template-columns:1fr 1.15fr;}}
+  .card{
+    background:var(--cream);
+    border:1px solid var(--gold);
+    border-radius:6px;
+    padding:22px;
+    color:var(--ink);
+    box-shadow:0 2px 12px rgba(0,0,0,0.18);
+  }
+  .card-title{
+    font-family:Georgia, serif;
+    font-weight:700;
+    letter-spacing:.02em;
+    font-size:15px;
+    color:var(--green);
+    margin:0 0 14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card-title::before{
+    content:"";
+    width:8px;height:8px;
+    background:var(--gold);
+    border-radius:1px;
+    transform:rotate(45deg);
+    display:inline-block;
+  }
+  label.field-label{
+    display:block;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  input[type=text]{
+    width:100%;
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:11px 12px;
+    border-radius:6px;
+    font-size:15px;
+    margin-bottom:18px;
+    font-family:inherit;
+  }
+  input[type=text]:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  .weekend-block{margin-bottom:14px;}
+  .weekend-label{
+    font-family:Georgia, serif;
+    font-size:12px;
+    font-weight:700;
+    color:var(--green);
+    letter-spacing:.02em;
+    margin-bottom:6px;
+  }
+  .day-row{display:flex;gap:8px;}
+  .day-card{
+    flex:1;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:9px 8px 8px;
+    background:rgba(11,93,59,0.04);
+  }
+  .day-card .dow{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:center;}
+  .day-card .dnum{display:block;font-family:Georgia,serif;font-weight:700;font-size:18px;color:var(--green);margin-top:1px;margin-bottom:8px;text-align:center;}
+  .status-seg{display:flex;gap:3px;}
+  .status-btn{
+    flex:1;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--muted);
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    padding:6px 2px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:background .15s, border-color .15s, color .15s;
+    user-select:none;
+  }
+  .status-btn:hover{border-color:var(--green);}
+  .status-btn.sel-yes.active{background:var(--green);border-color:var(--green);color:#fff;}
+  .status-btn.sel-maybe.active{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+  .status-btn.sel-no.active{background:var(--red);border-color:var(--red);color:#fff;}
+  .submit-btn{
+    width:100%;
+    background:var(--green);
+    color:var(--ivory);
+    border:none;
+    padding:13px;
+    border-radius:6px;
+    font-family:Georgia, serif;
+    font-weight:700;
+    letter-spacing:.04em;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:6px;
+    transition:filter .15s, transform .1s;
+  }
+  .submit-btn:hover{filter:brightness(1.12);}
+  .submit-btn:active{transform:scale(.98);}
+  .submit-btn:disabled{opacity:.5;cursor:not-allowed;}
+  .status-msg{font-size:12px;margin-top:10px;min-height:16px;color:var(--green);font-style:italic;}
+  .board-item{margin-bottom:16px;}
+  .board-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;}
+  .board-date{font-family:Georgia,serif;font-weight:700;font-size:14px;color:var(--ink);}
+  .board-count{font-family:"Courier New",monospace;font-size:13px;color:var(--green);}
+  .track{position:relative;height:26px;background:rgba(11,93,59,0.08);border-radius:5px;overflow:hidden;border:1px solid var(--line);}
+  .track-fill{position:absolute;top:0;left:0;bottom:0;display:flex;border-radius:5px 0 0 5px;overflow:hidden;}
+  .seg-yes{background:linear-gradient(90deg, var(--green), #12855a);height:100%;transition:width .4s ease;}
+  .seg-maybe{background:repeating-linear-gradient(45deg, var(--gold), var(--gold) 5px, var(--gold-soft) 5px, var(--gold-soft) 10px);height:100%;transition:width .4s ease;}
+  .legend{display:flex;gap:14px;font-size:10px;color:var(--muted);margin-bottom:14px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.05em;}
+  .legend span{display:inline-flex;align-items:center;gap:5px;}
+  .legend .dot{width:9px;height:9px;border-radius:2px;display:inline-block;}
+  .dot-yes{background:var(--green);}
+  .dot-maybe{background:var(--gold);}
+  .dot-no{background:var(--red);}
+  .status-badge{display:inline-block;font-family:"Courier New",monospace;font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px;margin:1px 3px 1px 0;}
+  .status-badge.b-yes{background:rgba(11,93,59,0.12);color:var(--green);}
+  .status-badge.b-maybe{background:rgba(201,162,39,0.2);color:#8a6d12;}
+  .status-badge.b-no{background:rgba(178,58,46,0.14);color:var(--red);}
+  .track-ticks{position:absolute;inset:0;display:flex;}
+  .track-ticks span{flex:1;border-right:1px dashed rgba(11,93,59,0.12);}
+  .track-ticks span:last-child{border-right:none;}
+  .chips-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;min-height:20px;}
+  .best-badge{display:inline-block;background:var(--green);color:var(--gold-soft);font-size:9px;font-weight:800;letter-spacing:.05em;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:middle;text-transform:uppercase;border:1px solid var(--gold-soft);}
+  .divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
+  .roster-table{width:100%;border-collapse:collapse;font-size:12px;}
+  .roster-table th{text-align:left;font-family:"Courier New",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line);}
+  .roster-table td{padding:8px 4px;border-bottom:1px solid rgba(11,93,59,0.08);vertical-align:top;}
+  .roster-table td.days-cell{color:var(--muted);}
+  .roster-table td.action-cell{text-align:right;white-space:nowrap;}
+  .remove-btn{background:none;border:1px solid rgba(178,58,46,0.45);color:var(--red);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:4px 8px;border-radius:5px;cursor:pointer;transition:background .15s, border-color .15s;}
+  .remove-btn:hover{border-color:var(--red);}
+  .remove-btn.armed{background:var(--red);border-color:var(--red);color:#fff;}
+  .field-hint{font-size:11px;color:var(--muted);margin:-12px 0 16px;line-height:1.4;font-style:italic;}
+  .empty-note{font-size:13px;color:var(--muted);text-align:center;padding:22px 0;font-style:italic;}
+  .reset-link{background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;cursor:pointer;padding:0;margin-top:14px;}
+  .reset-link:hover{color:var(--green);}
+  .footer-note{text-align:center;font-size:11px;color:rgba(247,243,230,0.5);margin-top:26px;font-style:italic;}
+  .banner{background:#FBEDEB;border:1px solid var(--red);color:#7A241B;font-size:12px;padding:10px 14px;border-radius:8px;margin-bottom:20px;line-height:1.5;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  const DATES = [
+    {group:"Weekend of Sep 19", days:[
+      {key:"2026-09-19", dow:"Sat", num:"Sep 19"},
+      {key:"2026-09-20", dow:"Sun", num:"Sep 20"}
+    ]},
+    {group:"Weekend of Sep 26", days:[
+      {key:"2026-09-26", dow:"Sat", num:"Sep 26"},
+      {key:"2026-09-27", dow:"Sun", num:"Sep 27"}
+    ]},
+    {group:"Weekend of Oct 3", days:[
+      {key:"2026-10-03", dow:"Sat", num:"Oct 3"},
+      {key:"2026-10-04", dow:"Sun", num:"Oct 4"}
+    ]},
+    {group:"Weekend of Oct 10", days:[
+      {key:"2026-10-10", dow:"Sat", num:"Oct 10"},
+      {key:"2026-10-11", dow:"Sun", num:"Oct 11"}
+    ]},
+    {group:"Weekend of Oct 17", days:[
+      {key:"2026-10-17", dow:"Sat", num:"Oct 17"},
+      {key:"2026-10-18", dow:"Sun", num:"Oct 18"}
+    ]},
+    {group:"Weekend of Oct 24", days:[
+      {key:"2026-10-24", dow:"Sat", num:"Oct 24"},
+      {key:"2026-10-25", dow:"Sun", num:"Oct 25"}
+    ]},
+    {group:"Weekend of Oct 31", days:[
+      {key:"2026-10-31", dow:"Sat", num:"Oct 31"},
+      {key:"2026-11-01", dow:"Sun", num:"Nov 1"}
+    ]},
+    {group:"Weekend of Nov 7", days:[
+      {key:"2026-11-07", dow:"Sat", num:"Nov 7"},
+      {key:"2026-11-08", dow:"Sun", num:"Nov 8"}
+    ]},
+    {group:"Weekend of Nov 14", days:[
+      {key:"2026-11-14", dow:"Sat", num:"Nov 14"},
+      {key:"2026-11-15", dow:"Sun", num:"Nov 15"}
+    ]}
+  ];
+  const ALL_DAYS = DATES.flatMap(g => g.days);
+  const STATUSES = ["yes","maybe","no"];
+
+  // Admin controls (remove / clear all) only appear when the URL has ?admin=...
+  // If you set an ADMIN_KEY env var in Vercel, use ?admin=THAT_KEY and it's sent to the server.
+  const ADMIN_KEY = new URLSearchParams(location.search).get("admin");
+  const IS_ADMIN = !!ADMIN_KEY;
+
+  // Original "booking photo" gag — a generic golfer, not any real person.
+  const GOLFER_SVG = `
+    <svg class="portrait" viewBox="0 0 220 220" role="img" aria-label="Village Bar Open booking photo (original caricature)">
+      <rect x="8" y="8" width="204" height="204" rx="10" fill="#EDE7D0" stroke="#C9A227" stroke-width="5"/>
+      <g stroke="#BEB68F" stroke-width="1.4">
+        <line x1="26" y1="46" x2="194" y2="46"/>
+        <line x1="26" y1="74" x2="194" y2="74"/>
+        <line x1="26" y1="102" x2="194" y2="102"/>
+        <line x1="26" y1="130" x2="194" y2="130"/>
+      </g>
+      <g font-family="Courier New, monospace" font-size="9" fill="#8A845C">
+        <text x="12" y="49">6'</text>
+        <text x="12" y="77">5'</text>
+        <text x="12" y="105">4'</text>
+        <text x="12" y="133">3'</text>
+      </g>
+      <path d="M62 214 C66 178 90 162 110 162 C130 162 154 178 158 214 Z" fill="#0B5D3B"/>
+      <path d="M98 164 L110 178 L122 164 L116 160 L110 168 L104 160 Z" fill="#F7F3E6"/>
+      <rect x="72" y="190" width="76" height="24" rx="2" fill="#FCFAF2" stroke="#8A845C" stroke-width="1.4"/>
+      <text x="110" y="206" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="11" fill="#16321F">V.B.O. 2026</text>
+      <rect x="100" y="140" width="20" height="28" rx="8" fill="#C68A5B"/>
+      <circle cx="110" cy="112" r="38" fill="#D89B69"/>
+      <circle cx="74" cy="114" r="7" fill="#D89B69"/>
+      <circle cx="146" cy="114" r="7" fill="#D89B69"/>
+      <path d="M74 98 Q78 74 110 72 Q142 74 146 98 Q136 88 110 87 Q84 88 74 98 Z" fill="#3A2A1A"/>
+      <rect x="88" y="104" width="15" height="4" rx="2" fill="#4A3524"/>
+      <rect x="117" y="104" width="15" height="4" rx="2" fill="#4A3524"/>
+      <circle cx="95" cy="114" r="4" fill="#2A1E12"/>
+      <circle cx="125" cy="114" r="4" fill="#2A1E12"/>
+      <path d="M110 116 L105 127 Q110 130 115 127 Z" fill="#B87A4E"/>
+      <path d="M100 139 Q110 143 120 139" fill="none" stroke="#4A3524" stroke-width="3" stroke-linecap="round"/>
+      <path d="M76 92 Q110 82 144 92 L144 87 Q110 78 76 87 Z" fill="#0B5D3B"/>
+      <path d="M68 92 Q110 103 152 92 Q148 87 110 88 Q72 87 68 92 Z" fill="#E4C35A"/>
+    </svg>`;
+
+  let responses = {}; // name -> { dayKey: "yes"|"maybe"|"no" }
+  let current = {};   // in-progress selections for the person filling out the form
+  let loadedForKey = null; // which existing person's answers are loaded into `current`
+  let apiError = null;
+  const armedDeletes = {}; // name -> timer id for delete confirmation
+
+  const root = document.getElementById('root');
+
+  function findExistingKey(name){
+    const target = (name||"").trim().toLowerCase();
+    if(!target) return null;
+    return Object.keys(responses).find(k => k.toLowerCase() === target) || null;
+  }
+
+  function render(){
+    const tally = {};
+    ALL_DAYS.forEach(d => tally[d.key] = {yes:[], maybe:[], no:[]});
+    Object.entries(responses).forEach(([name, days]) => {
+      Object.entries(days||{}).forEach(([key, status]) => {
+        if(tally[key] && tally[key][status]) tally[key][status].push(name);
+      });
+    });
+    const scoreOf = k => tally[k].yes.length + tally[k].maybe.length * 0.5;
+    const maxScore = Math.max(0, ...ALL_DAYS.map(d => scoreOf(d.key)));
+    const totalPeople = Object.keys(responses).length;
+
+    const weekendHtml = DATES.map(g => `
+      <div class="weekend-block">
+        <div class="weekend-label">${g.group}</div>
+        <div class="day-row">
+          ${g.days.map(d => `
+            <div class="day-card">
+              <span class="dow">${d.dow}</span>
+              <span class="dnum">${d.num.split(' ')[1]}</span>
+              <div class="status-seg" data-key="${d.key}">
+                ${STATUSES.map(s => `
+                  <button type="button" class="status-btn sel-${s} ${current[d.key] === s ? 'active':''}" data-key="${d.key}" data-status="${s}">${s === 'maybe' ? 'Maybe' : (s === 'yes' ? 'Yes' : 'No')}</button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    const boardHtml = ALL_DAYS.map(d => {
+      const t = tally[d.key];
+      const answered = t.yes.length + t.maybe.length + t.no.length;
+      const yesPct = totalPeople ? (t.yes.length / totalPeople) * 100 : 0;
+      const maybePct = totalPeople ? (t.maybe.length / totalPeople) * 100 : 0;
+      const score = scoreOf(d.key);
+      const isBest = score > 0 && score === maxScore;
+      const chipsHtml = [
+        ...t.yes.map(p => `<span class="status-badge b-yes">${escapeHtml(p)}</span>`),
+        ...t.maybe.map(p => `<span class="status-badge b-maybe">${escapeHtml(p)}</span>`),
+        ...t.no.map(p => `<span class="status-badge b-no">${escapeHtml(p)}</span>`)
+      ].join('');
+      return `
+        <div class="board-item">
+          <div class="board-head">
+            <span class="board-date">${d.dow} ${d.num}${isBest ? '<span class="best-badge">Green Jacket</span>':''}</span>
+            <span class="board-count">${t.yes.length} yes &middot; ${t.maybe.length} maybe &middot; ${t.no.length} no</span>
+          </div>
+          <div class="track">
+            <div class="track-ticks">${Array(10).fill('<span></span>').join('')}</div>
+            <div class="track-fill" style="width:${yesPct + maybePct}%">
+              <div class="seg-yes" style="width:${yesPct ? (yesPct/(yesPct+maybePct||1))*100 : 0}%"></div>
+              <div class="seg-maybe" style="width:${maybePct ? (maybePct/(yesPct+maybePct||1))*100 : 0}%"></div>
+            </div>
+          </div>
+          <div class="chips-row">
+            ${answered ? chipsHtml : '<span style="font-size:11px;color:rgba(22,50,31,0.35);">No responses yet</span>'}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const rosterRows = Object.entries(responses).map(([name, days]) => {
+      const entries = ALL_DAYS
+        .filter(d => days && days[d.key])
+        .map(d => `<span class="status-badge b-${days[d.key]}">${d.dow} ${d.num}</span>`)
+        .join('');
+      const isArmed = !!armedDeletes[name];
+      return `
+        <tr>
+          <td>${escapeHtml(name)}</td>
+          <td class="days-cell">${entries || '&mdash;'}</td>
+          ${IS_ADMIN ? `<td class="action-cell">
+            <button type="button" class="remove-btn ${isArmed ? 'armed':''}" data-name="${escapeHtml(name)}">${isArmed ? 'Confirm?' : 'Remove'}</button>
+          </td>` : ''}
+        </tr>
+      `;
+    }).join('');
+
+    root.innerHTML = `
+      <div class="wrap">
+        <div class="hero">
+          <div class="hero-text">
+            <p class="eyebrow">A Tradition Unlike Any Other</p>
+            <h1>Village Bar Open &mdash; 2026</h1>
+            <p class="sub">Mark each weekend from late September through mid-November as Yes, Maybe, or No. Everyone's picks roll up into the leaderboard so we can crown the best weekend.</p>
+          </div>
+          ${GOLFER_SVG}
+        </div>
+        ${apiError ? `<div class="banner">${escapeHtml(apiError)}</div>` : ''}
+        <div class="grid">
+          <div class="card">
+            <p class="card-title">Submit availability</p>
+            <label class="field-label" for="nameInput">Your name</label>
+            <input type="text" id="nameInput" placeholder="e.g. Bobby" autocomplete="off" />
+            <p class="field-hint">Already submitted? Type the same name and tab away &mdash; your previous picks load automatically so you can update them.</p>
+            ${weekendHtml}
+            <button class="submit-btn" id="submitBtn">Save my availability</button>
+            <div class="status-msg" id="statusMsg"></div>
+            ${IS_ADMIN ? '<button class="reset-link" id="resetBtn">Clear all responses (committee only)</button>' : ''}
+          </div>
+          <div class="card">
+            <p class="card-title">Leaderboard &middot; ${totalPeople} submitted</p>
+            <div class="legend">
+              <span><span class="dot dot-yes"></span>Available</span>
+              <span><span class="dot dot-maybe"></span>Maybe</span>
+              <span><span class="dot dot-no"></span>No</span>
+            </div>
+            ${totalPeople === 0 ? '<div class="empty-note">No responses yet. Be the first to tee it up.</div>' : boardHtml}
+            <hr class="divider" />
+            <p class="card-title">Field</p>
+            ${totalPeople === 0 ? '<div class="empty-note">Submissions will show up here by name.</div>' : `
+              <table class="roster-table">
+                <thead><tr><th>Name</th><th>Responses</th>${IS_ADMIN ? '<th></th>' : ''}</tr></thead>
+                <tbody>${rosterRows}</tbody>
+              </table>
+            `}
+          </div>
+        </div>
+        <p class="footer-note">Responses are shared with everyone who opens this poll.</p>
+      </div>
+    `;
+
+    document.querySelectorAll('.status-btn').forEach(el => {
+      el.addEventListener('click', () => {
+        const key = el.getAttribute('data-key');
+        const status = el.getAttribute('data-status');
+        if(current[key] === status){
+          delete current[key]; // clicking the active choice again clears it
+        } else {
+          current[key] = status;
+        }
+        const nameVal = currentNameValue;
+        render();
+        document.getElementById('nameInput').value = nameVal;
+      });
+    });
+    const nameInput = document.getElementById('nameInput');
+    nameInput.addEventListener('input', (e) => { currentNameValue = e.target.value; });
+    nameInput.addEventListener('blur', () => {
+      const existingKey = findExistingKey(currentNameValue);
+      if(existingKey && existingKey !== loadedForKey){
+        current = Object.assign({}, responses[existingKey]);
+        loadedForKey = existingKey;
+        currentNameValue = existingKey; // adopt original casing so we update, not duplicate
+        render();
+        showStatus("Loaded " + existingKey + "'s previous responses — edit and save to update.");
+      } else if(!existingKey){
+        loadedForKey = null;
+      }
+    });
+    nameInput.value = currentNameValue;
+    document.getElementById('submitBtn').addEventListener('click', submitAvailability);
+    const resetBtn = document.getElementById('resetBtn');
+    if(resetBtn) resetBtn.addEventListener('click', resetAll);
+    document.querySelectorAll('.remove-btn').forEach(el => {
+      el.addEventListener('click', () => removePerson(el.getAttribute('data-name')));
+    });
+  }
+
+  let currentNameValue = "";
+  let statusTimer = null;
+
+  function showStatus(msg, isError){
+    const el = document.getElementById('statusMsg');
+    if(!el) return;
+    el.textContent = msg;
+    el.style.color = isError ? '#b23a2e' : '';
+    if(statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { if(el) el.textContent = ''; }, 3500);
+  }
+
+  // ---- API layer ----
+  function adminHeaders(){
+    return ADMIN_KEY ? { 'x-admin-key': ADMIN_KEY } : {};
+  }
+
+  async function apiGet(){
+    const r = await fetch('/api/responses');
+    const d = await r.json().catch(() => ({}));
+    if(!r.ok) throw new Error(d.error || 'Could not load responses.');
+    return d.responses || {};
+  }
+
+  async function apiPost(payload){
+    const r = await fetch('/api/responses', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, adminHeaders()),
+      body: JSON.stringify(payload)
+    });
+    const d = await r.json().catch(() => ({}));
+    if(!r.ok) throw new Error(d.error || 'Request failed.');
+    return d.responses || {};
+  }
+
+  async function loadResponses(){
+    try{
+      responses = await apiGet();
+      apiError = null;
+    }catch(e){
+      responses = {};
+      apiError = "Heads up: the poll can't reach its storage yet, so responses won't save. " +
+                 "Finish the Vercel setup (add an Upstash/KV database), then reload.";
+    }
+    render();
+  }
+
+  async function submitAvailability(){
+    const typed = (currentNameValue || "").trim();
+    if(!typed){ showStatus("Enter your name first.", true); return; }
+    if(Object.keys(current).length === 0){ showStatus("Mark at least one day.", true); return; }
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+    try{
+      responses = await apiPost({ action: 'save', name: typed, days: Object.assign({}, current) });
+      const savedKey = findExistingKey(typed) || typed;
+      loadedForKey = savedKey;
+      currentNameValue = savedKey;
+      showStatus("Saved. Thanks, " + savedKey + "!");
+    }catch(e){
+      showStatus(e.message || "Couldn't save — try again.", true);
+    }
+    btn.disabled = false;
+    btn.textContent = "Save my availability";
+    render();
+    const ni = document.getElementById('nameInput');
+    if(ni) ni.value = currentNameValue;
+  }
+
+  async function removePerson(name){
+    if(!name) return;
+    if(!armedDeletes[name]){
+      armedDeletes[name] = setTimeout(() => { delete armedDeletes[name]; render(); }, 4000);
+      render();
+      return;
+    }
+    clearTimeout(armedDeletes[name]);
+    delete armedDeletes[name];
+    try{
+      responses = await apiPost({ action: 'remove', name });
+      if(loadedForKey === name){ loadedForKey = null; current = {}; currentNameValue = ""; }
+      showStatus("Removed " + name + "'s response.");
+    }catch(e){
+      showStatus(e.message || "Couldn't remove — try again.", true);
+    }
+    render();
+  }
+
+  let resetArmed = false;
+  let resetArmTimer = null;
+
+  async function resetAll(){
+    const btn = document.getElementById('resetBtn');
+    if(!resetArmed){
+      resetArmed = true;
+      if(btn){
+        btn.textContent = "Click again to confirm — this clears everyone's responses";
+        btn.style.color = '#b23a2e';
+      }
+      if(resetArmTimer) clearTimeout(resetArmTimer);
+      resetArmTimer = setTimeout(() => {
+        resetArmed = false;
+        if(btn){ btn.textContent = "Clear all responses (committee only)"; btn.style.color = ''; }
+      }, 4000);
+      return;
+    }
+    resetArmed = false;
+    if(resetArmTimer) clearTimeout(resetArmTimer);
+    try{
+      responses = await apiPost({ action: 'reset' });
+      current = {}; currentNameValue = ""; loadedForKey = null;
+      showStatus("Cleared all responses.");
+    }catch(e){
+      showStatus(e.message || "Couldn't clear — try again.", true);
+    }
+    render();
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  render();
+  loadResponses();
+})();
+</script>
+</body>
+</html>
